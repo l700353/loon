@@ -1,0 +1,9 @@
+#!name=联通汉化·抓取v3
+#!desc=收集 App 中未汉化的英文文案，自检/导出页 client.10010.com/ltzh-grab
+#!author=dsh
+
+[Script]
+http-response ^https?:\/\/(m\.)?client\.10010\.com\/ script-path=ltzh-grab.js, requires-body=true, tag=抓取v3, timeout=30, enable=true
+
+[MITM]
+hostname = m.client.10010.com, mxx.client.10010.com, client.10010.com
