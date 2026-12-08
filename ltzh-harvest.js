@@ -8,6 +8,7 @@
  *   1. 安装「联通抓取.plugin」，并【停用】原来的「联通翻译.plugin」
  *   2. 打开联通 App，把各个页面都点一遍（每个页面停留 1~2 秒）
  *   3. Safari 打开 https://m.client.10010.com/ltzh-dump 查看结果，全选复制
+ *      （若跳转到联通 WAP 首页，说明 Loon 没拦住，见 README 排错）
  *   4. 抓完记得停用本插件、重新启用汉化插件
  *
  * 清空重抓：Safari 打开 https://m.client.10010.com/ltzh-dump?reset=1
@@ -115,18 +116,39 @@ function log(s) {
   var url = ($request && $request.url) || "";
   var body = $response && $response.body;
 
-  /* 导出通道：Safari 打开这个地址就能看到全部结果 */
+  /* ---------- 导出通道 ---------- */
+  function htmlOf(text) {
+    var esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">" +
+      "<pre style=\"font:16px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;white-space:pre-wrap;word-break:break-word;padding:16px;margin:0\">" +
+      esc + "</pre>";
+  }
+
+  /* http-request 模式：直接伪造 200 响应，绕开运营商那边的 302 跳转 */
+  function respond(text) {
+    var html = htmlOf(text);
+    if ($response) {
+      $done({ body: html });
+    } else {
+      $done({
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+        body: html
+      });
+    }
+  }
+
   if (url.indexOf(CFG.DUMP_PATH) >= 0) {
     if (/[?&]reset=1/.test(url)) {
       saveList([]);
-      $done({ body: "ltzh 抓取记录已清空" });
+      respond("ltzh 抓取记录已清空");
       return;
     }
     var cur = loadList();
     var head = "ltzh 抓取结果：" + cur.length + " 条\n" +
-               "（复制下面全部内容发回即可）\n" +
+               "（全选下面内容复制即可）\n" +
                "----------------------------------------\n";
-    $done({ body: head + cur.join("\n") });
+    respond(head + cur.join("\n"));
     return;
   }
 

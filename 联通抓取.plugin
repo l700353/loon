@@ -3,8 +3,8 @@
 #!author=dsh
 
 [Script]
-http-response ^https?:\/\/m\.client\.10010\.com\/ltzh-dump script-path=ltzh-harvest.js, requires-body=false, tag=抓取-导出, timeout=10, enable=true
-http-response ^https?:\/\/(m|mxx)\.client\.10010\.com\/(?!ltzh-dump) script-path=ltzh-harvest.js, requires-body=true, tag=抓取-首页数据, timeout=30, enable=true
+http-request ^https?:\/\/(m\.)?client\.10010\.com\/ltzh-dump script-path=ltzh-harvest.js, requires-body=false, tag=抓取-导出, timeout=10, enable=true
+http-response ^https?:\/\/(m|mxx)\.client\.10010\.com\/(?!ltzh-dump) script-path=ltzh-harvest.js, requires-body=true, tag=抓取-收集, timeout=30, enable=true
 
 [MITM]
-hostname = m.client.10010.com, mxx.client.10010.com
+hostname = m.client.10010.com, mxx.client.10010.com, client.10010.com
