@@ -186,6 +186,14 @@ var CFG = {
 
 ## 更新日志
 
+### v6.0
+
+- 省市表从 94 条扩到 **373 条**，补全全国地级市、自治州、地区
+- 新增 `Switch to English version?` → `切换到英文版？`
+- 新增 `English` → `英语`
+- 新增营业厅通用规则：`China Unicom X Business Hall` → `中国联通 X 营业厅`
+- 新增 `联通翻译v6.plugin`，脚本改为 jsDelivr 绝对地址，避免 raw 下载失败导致脚本为空
+
 ### v5.2
 
 - 词组匹配长度放宽到 3 字符，`RMB` 这类短词才能命中
