@@ -1,6 +1,6 @@
 /*
  * 联通 App「英文界面」汉化 · Loon http-response 脚本
- * 版本 v6.3（关闭省市翻译；匹配范围扩到 client.10010.com）
+ * 版本 v5.2r1（原版 v5.2 回退，去掉省市翻译）
  *
  * v5.2 相比 v5.1：
  *   1. 放宽词组匹配长度到 3 字符（RMB 这类短词才能命中），靠词边界防误伤
@@ -11,10 +11,9 @@
 
 var CFG = {
   HIDE_APPOINTMENT: false,  // true = 隐藏「预约办理」卡片
-  TRANSLATE_REGION: false,  // v6.3 起关闭省市翻译（用户要求）
   SAFE_FALLBACK:    true,   // 兜底字面替换，关掉更保守
   DEBUG_LOG:        false,  // true = Loon 日志记录改写记录
-  VER: "ltzh_v63"
+  VER: "ltzh_v52r1"
 };
 
 /* ---------- 1. 整串精确匹配 ---------- */
@@ -97,27 +96,13 @@ var EXACT = {
   "My": "我的",
   "Search": "搜索",
   "RMB": "元",
-  "CNY": "元",
-  "Switch to English version?": "切换到英文版？",
-  "English": "英语",
-  "mins": "分钟",
-  "min": "分钟",
-  "Business Hours:": "营业时间：",
-  "Business Hours": "营业时间",
-  "Address:": "地址：",
-  "Address": "地址",
-  "Business Hall": "营业厅",
-  "Navigate in Map": "导航前往",
-  "View Map": "查看地图"
+  "CNY": "元"
 };
 
-/* ---------- 2. 省份 / 城市（v6.3 起不再翻译，保留空表） ---------- */
-var REGION = {};
 
 
 /* ---------- 3. 整串规则（顺序敏感，先匹配先返回） ---------- */
 var RULES = [
-  [/^China Unicom (.+?) Business Hall$/i, "中国联通 $1 营业厅"],
   [/^Deadline\s*[:：]?\s*(.*)$/i, "截至 $1"],
   [/^RMB$|^CNY$/i, "元"],
   [/^RMB\s*([\d.,]+)$/i, "¥$1"],
