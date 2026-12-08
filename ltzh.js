@@ -14,7 +14,7 @@ var CFG = {
   TRANSLATE_REGION: true,   // 省市译中文
   SAFE_FALLBACK:    true,   // 兜底字面替换，关掉更保守
   DEBUG_LOG:        false,  // true = Loon 日志记录改写记录
-  VER: "ltzh_v6"
+  VER: "ltzh_v61"
 };
 
 /* ---------- 1. 整串精确匹配 ---------- */
@@ -101,7 +101,14 @@ var EXACT = {
   "RMB": "元",
   "CNY": "元",
   "Switch to English version?": "切换到英文版？",
-  "English": "英语"
+  "English": "英语",
+  "mins": "分钟",
+  "min": "分钟",
+  "Business Hours:": "营业时间：",
+  "Business Hours": "营业时间",
+  "Address:": "地址：",
+  "Address": "地址",
+  "Business Hall": "营业厅"
 };
 
 /* ---------- 2. 省份 / 城市 ---------- */
