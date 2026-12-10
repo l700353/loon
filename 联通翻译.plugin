@@ -1,6 +1,6 @@
 #!name=联通英文版汉化
 #!desc=首页汉化 + 隐藏「预约办理」；已移除省市翻译
-#!author=dsh
+#!author=353
 
 [Script]
 http-response ^https?:\/\/(m|mxx)\.client\.10010\.com\/mobileserviceimportant\/home\/queryUserInfoSeven script-path=https://cdn.jsdelivr.net/gh/l700353/loon@fb4a31db515d0146a03da7dc1f012d2e1fbaf737/ltzh.js, requires-body=true, tag=联通-首页数据, enable=true
