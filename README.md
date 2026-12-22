@@ -118,6 +118,26 @@ var CFG = {
 
 ---
 
+## Pixiv 去广告
+
+去除 Pixiv App 底部广告：把 `oauth.secure.pixiv.net/auth/token` 响应中的 `is_premium` 置为 `true`。
+
+| 文件 | 作用 |
+|---|---|
+| `PixivAds.plugin` | 插件入口（新版 Script 语法，需 Loon ≥ 3.5.1(983)） |
+| `PixivAds-legacy.plugin` | 插件入口（旧版语法，兼容旧版 Loon） |
+| `pixivAds.js` | 去混淆后的等价脚本（来源 ddgksf2013/Scripts 的 pixivAds.js） |
+
+安装（两个插件任选其一启用）：
+
+```
+https://raw.githubusercontent.com/l700353/loon/main/PixivAds.plugin
+```
+
+MITM 域名 `oauth.secure.pixiv.net` 已写在插件里；启用后强杀重开 Pixiv（或重新登录）触发 `/auth/token` 请求，广告即消失。
+
+脚本原版写于 2022 年（Pixiv 7.14.9），若新版 App 不再用 `is_premium` 控制广告，插件会随之失效。
+
 ## License
 
 MIT
