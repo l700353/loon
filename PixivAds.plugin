@@ -1,0 +1,16 @@
+#!name=Pixiv 去广告
+#!desc=去除 Pixiv App 底部广告：将 oauth.secure.pixiv.net/auth/token 响应中的 is_premium 置为 true。
+#!openUrl=https://apps.apple.com/us/app/id337248563
+#!author=Cuttlefish（墨鱼手记） / 脚本来源 ddgksf2013/Scripts
+#!tag=去广告
+#!system=
+#!system_version=
+#!loon_version=3.5.1(983)
+#!homepage=https://github.com/l700353/loon
+#!date=2026-12-22
+
+[Script]
+response if ${url} ~= /^https?:\/\/oauth\.secure\.pixiv\.net\/auth\/token/i then script("https://cdn.jsdelivr.net/gh/l700353/loon@19d7ea10be645a79dbde493b7ca4e34b73ce70e1/pixivAds.js") with requires_body=true, timeout=10, tag="Pixiv 去广告"
+
+[MitM]
+hostname=oauth.secure.pixiv.net
